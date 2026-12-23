@@ -303,8 +303,9 @@ async function summarizeStory(article, button, output) {
     });
 
     if (!response.ok) {
-      throw new Error("Summary service error: " + response.status);
-    }
+  const errorText = await response.text();
+  throw new Error(errorText);
+}
 
     const data = await response.json();
 
