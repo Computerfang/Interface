@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,6 +39,11 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 #updated { color: #9ca3af; font-size: 12px; }
 
 .grid {
@@ -61,8 +67,16 @@ h2 {
   color: #93c5fd;
 }
 
-.big { font-size: 27px; font-weight: 600; margin: 8px 0; }
-.small { color: #9ca3af; font-size: 12px; }
+.big {
+  font-size: 27px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.small {
+  color: #9ca3af;
+  font-size: 12px;
+}
 
 .item {
   padding: 9px 0;
@@ -71,11 +85,23 @@ h2 {
   line-height: 1.4;
 }
 
-a { color: #bfdbfe; text-decoration: none; }
+a {
+  color: #bfdbfe;
+  text-decoration: none;
+}
+
 a:hover { text-decoration: underline; }
 
-.status { color: #9ca3af; font-size: 11px; margin-top: 12px; }
-.loading { color: #9ca3af; font-size: 13px; }
+.status {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.loading {
+  color: #9ca3af;
+  font-size: 13px;
+}
 
 .summary-button {
   background: #374151;
@@ -95,8 +121,16 @@ a:hover { text-decoration: underline; }
   border-radius: 7px;
 }
 
+.story-date {
+  color: #9ca3af;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
 @media(max-width: 850px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media(max-width: 520px) {
@@ -122,9 +156,9 @@ a:hover { text-decoration: underline; }
   <h2>Ocean Beach · Surf</h2>
   <div id="surf" class="loading">Loading surf conditions...</div>
   <div class="status" id="surf-time"></div>
-  <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802" target="_blank">Surfline report ↗</a>
+  <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802" target="_blank" rel="noopener">Surfline report ↗</a>
   <br>
-  <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290" target="_blank">NOAA tide predictions ↗</a>
+  <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290" target="_blank" rel="noopener">NOAA tide predictions ↗</a>
 </section>
 
 <section class="tile">
@@ -185,7 +219,7 @@ a:hover { text-decoration: underline; }
   <h2>Super Bowl LXI · Betting Odds</h2>
   <div class="big">2027</div>
   <p class="small">Live sportsbook odds require a separate odds data provider.</p>
-  <a href="https://www.espn.com/nfl/odds" target="_blank">View current NFL odds ↗</a>
+  <a href="https://www.espn.com/nfl/odds" target="_blank" rel="noopener">View current NFL odds ↗</a>
 </section>
 
 </div>
@@ -196,8 +230,11 @@ const $ = id => document.getElementById(id);
 const SUMMARY_URL = "https://newssummary.jeremitosis.workers.dev/";
 
 function stamp(id) {
-  $(id + "-time").textContent =
-    "Updated " + new Date().toLocaleTimeString();
+  const element = $(id + "-time");
+  if (element) {
+    element.textContent =
+      "Updated " + new Date().toLocaleTimeString();
+  }
 }
 
 function compass(degrees) {
@@ -208,20 +245,36 @@ function compass(degrees) {
 
 function weatherDescription(code) {
   const descriptions = {
-    0:"Clear sky",1:"Mostly clear",2:"Partly cloudy",
-    3:"Overcast",45:"Fog",48:"Fog",
-    51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",
-    61:"Light rain",63:"Rain",65:"Heavy rain",
-    71:"Light snow",73:"Snow",75:"Heavy snow",
-    80:"Rain showers",81:"Rain showers",82:"Heavy showers",
-    95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"
+    0:"Clear sky",
+    1:"Mostly clear",
+    2:"Partly cloudy",
+    3:"Overcast",
+    45:"Fog",
+    48:"Fog",
+    51:"Light drizzle",
+    53:"Drizzle",
+    55:"Heavy drizzle",
+    61:"Light rain",
+    63:"Rain",
+    65:"Heavy rain",
+    71:"Light snow",
+    73:"Snow",
+    75:"Heavy snow",
+    80:"Rain showers",
+    81:"Rain showers",
+    82:"Heavy showers",
+    95:"Thunderstorm",
+    96:"Thunderstorm",
+    99:"Thunderstorm"
   };
+
   return descriptions[code] || "Conditions unavailable";
 }
 
 async function getWeather(name, lat, lon, target, timezone) {
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${timezone}`;
+    const url =
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${timezone}`;
 
     const response = await fetch(url);
     if (!response.ok) throw new Error("Weather unavailable");
@@ -245,14 +298,17 @@ async function getWeather(name, lat, lon, target, timezone) {
     `;
 
     stamp(target.replace("-weather",""));
+
   } catch(e) {
-    $(target).textContent = "Weather feed unavailable. Try refreshing.";
+    $(target).textContent =
+      "Weather feed unavailable. Try refreshing.";
   }
 }
 
 async function getSurf() {
   try {
-    const url = "https://marine-api.open-meteo.com/v1/marine?latitude=37.759&longitude=-122.511&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period&hourly=wave_height,wave_period,swell_wave_height,swell_wave_period&forecast_days=2&timezone=America%2FLos_Angeles";
+    const url =
+      "https://marine-api.open-meteo.com/v1/marine?latitude=37.759&longitude=-122.511&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period&hourly=wave_height,wave_period,swell_wave_height,swell_wave_period&forecast_days=2&timezone=America%2FLos_Angeles";
 
     const response = await fetch(url);
     if (!response.ok) throw new Error("Surf unavailable");
@@ -285,8 +341,10 @@ async function getSurf() {
     `;
 
     stamp("surf");
+
   } catch(e) {
-    $("surf").textContent = "Surf feed unavailable. Try refreshing.";
+    $("surf").textContent =
+      "Surf feed unavailable. Try refreshing.";
   }
 }
 
@@ -303,9 +361,9 @@ async function summarizeStory(article, button, output) {
     });
 
     if (!response.ok) {
-  const errorText = await response.text();
-  throw new Error(errorText);
-}
+      const errorText = await response.text();
+      throw new Error(errorText);
+    }
 
     const data = await response.json();
 
@@ -326,16 +384,28 @@ async function summarizeStory(article, button, output) {
 
 async function getNews(query, target) {
   try {
-    const feed = query.startsWith("RSS:")
-      ? query.slice(4)
-      : "https://news.google.com/rss/search?q=" +
-        encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
+    let feed;
 
-    const url = "https://api.rss2json.com/v1/api.json?rss_url=" +
-      encodeURIComponent(feed);
+    if (query.startsWith("RSS:")) {
+      feed = query.slice(4);
+    } else {
+      feed =
+        "https://news.google.com/rss/search?q=" +
+        encodeURIComponent(query) +
+        "&hl=en-US&gl=US&ceid=US:en&sort=date";
+    }
+
+    // The changing value helps prevent old cached RSS results.
+    const url =
+      "https://api.rss2json.com/v1/api.json?rss_url=" +
+      encodeURIComponent(feed) +
+      "&_=" + Date.now();
 
     const response = await fetch(url);
-    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
 
     const data = await response.json();
 
@@ -343,9 +413,16 @@ async function getNews(query, target) {
       throw new Error("No headlines returned");
     }
 
+    // Sort headlines by publication date, newest first.
+    const items = [...data.items].sort((a, b) => {
+      const dateA = new Date(a.pubDate).getTime() || 0;
+      const dateB = new Date(b.pubDate).getTime() || 0;
+      return dateB - dateA;
+    });
+
     $(target).innerHTML = "";
 
-    data.items.slice(0,5).forEach(item => {
+    items.slice(0,5).forEach(item => {
       const div = document.createElement("div");
       div.className = "item";
 
@@ -354,6 +431,22 @@ async function getNews(query, target) {
       a.href = item.link;
       a.target = "_blank";
       a.rel = "noopener";
+
+      const date = document.createElement("div");
+      date.className = "story-date";
+
+      if (item.pubDate) {
+        const published = new Date(item.pubDate);
+
+        date.textContent = isNaN(published.getTime())
+          ? ""
+          : "Published " + published.toLocaleString([], {
+              month: "short",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit"
+            });
+      }
 
       const button = document.createElement("button");
       button.className = "summary-button";
@@ -377,6 +470,7 @@ async function getNews(query, target) {
       });
 
       div.appendChild(a);
+      div.appendChild(date);
       div.appendChild(document.createElement("br"));
       div.appendChild(button);
       div.appendChild(output);
@@ -396,8 +490,20 @@ async function refreshAll() {
 
   await Promise.all([
     getSurf(),
-    getWeather("SF",37.7749,-122.4194,"sf-weather","America/Los_Angeles"),
-    getWeather("Falmouth",41.5532,-70.6086,"falmouth-weather","America/New_York")
+    getWeather(
+      "SF",
+      37.7749,
+      -122.4194,
+      "sf-weather",
+      "America/Los_Angeles"
+    ),
+    getWeather(
+      "Falmouth",
+      41.5532,
+      -70.6086,
+      "falmouth-weather",
+      "America/New_York"
+    )
   ]);
 
   const feeds = [
