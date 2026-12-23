@@ -251,8 +251,10 @@ async function getSurf() {
 
 async function getNews(query, target) {
   try {
-    const feed = "https://news.google.com/rss/search?q=" +
-      encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
+    const feed = query.startsWith("RSS:")
+  ? query.slice(4)
+  : "https://news.google.com/rss/search?q=" +
+    encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
 
     const url = "https://api.rss2json.com/v1/api.json?rss_url=" +
       encodeURIComponent(feed);
@@ -296,11 +298,11 @@ async function refreshAll() {
   const feeds = [
     ["United States national news when:1d","national"],
     ["international world news when:1d","international"],
-    ["San Francisco news when:1d","sf-news"],
-    ["artificial intelligence AI developments when:1d","ai"],
+    ["San Francisco news when:1d","sf-news"]
     ["philosophy ideas philosophy when:7d","philosophy"],
     ["solar battery storage renewable energy when:1d","energy"],
-    ["Golden State Warriors when:1d","warriors"]
+   ["RSS:https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","ai"],
+["RSS:https://www.sfgate.com/warriors/feed/","warriors"]
   ];
 
   for (const [query,target] of feeds) {
