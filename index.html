@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>My Interface</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 22px;
+  background: #111827;
+  color: #e5e7eb;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+h1 { font-size: 25px; margin: 0; }
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#updated { color: #9ca3af; font-size: 12px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tile {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+  min-height: 180px;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 13px;
+  color: #93c5fd;
+}
+.big { font-size: 27px; font-weight: 600; margin: 8px 0; }
+.small { color: #9ca3af; font-size: 12px; }
+.item {
+  padding: 9px 0;
+  border-top: 1px solid #374151;
+  font-size: 13px;
+  line-height: 1.4;
+}
+a { color: #bfdbfe; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.status { color: #9ca3af; font-size: 11px; margin-top: 12px; }
+.loading { color: #9ca3af; font-size: 13px; }
+@media(max-width: 850px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 520px) {
+  body { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>My Interface</h1>
+    <div id="updated" style="margin-top:6px">Personal dashboard</div>
+  </div>
+  <button onclick="refreshAll()">Refresh All</button>
+</header>
+
+<div class="grid">
+
+  <section class="tile">
+    <h2>Ocean Beach · Surf</h2>
+    <div id="surf" class="loading">Loading surf conditions...</div>
+    <div class="status" id="surf-time"></div>
+    <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802" target="_blank">Surfline report ↗</a>
+    <br><a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290" target="_blank">NOAA tide predictions ↗</a>
+  </section>
+
+  <section class="tile">
+    <h2>San Francisco Weather</h2>
+    <div id="sf-weather" class="loading">Loading...</div>
+    <div class="status" id="sf-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>Falmouth, Massachusetts</h2>
+    <div id="falmouth-weather" class="loading">Loading...</div>
+    <div class="status" id="falmouth-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>National News</h2>
+    <div id="national" class="loading">Loading headlines...</div>
+    <div class="status" id="national-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>International News</h2>
+    <div id="international" class="loading">Loading headlines...</div>
+    <div class="status" id="international-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>San Francisco News</h2>
+    <div id="sf-news" class="loading">Loading headlines...</div>
+    <div class="status" id="sf-news-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>Artificial Intelligence</h2>
+    <div id="ai" class="loading">Loading headlines...</div>
+    <div class="status" id="ai-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>Philosophy</h2>
+    <div id="philosophy" class="loading">Loading headlines...</div>
+    <div class="status" id="philosophy-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>Renewable Energy</h2>
+    <div id="energy" class="loading">Loading headlines...</div>
+    <div class="status" id="energy-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>Golden State Warriors</h2>
+    <div id="warriors" class="loading">Loading headlines...</div>
+    <div class="status" id="warriors-time"></div>
+  </section>
+
+  <section class="tile">
+    <h2>Super Bowl LXI · Betting Odds</h2>
+    <div class="big">2027</div>
+    <p class="small">Live sportsbook odds require a separate odds data provider.</p>
+    <a href="https://www.espn.com/nfl/odds" target="_blank">View current NFL odds ↗</a>
+  </section>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function stamp(id) {
+  $(id + "-time").textContent =
+    "Updated " + new Date().toLocaleTimeString();
+}
+
+function compass(degrees) {
+  return ["N","NE","E","SE","S","SW","W","NW"][
+    Math.round(degrees / 45) % 8
+  ];
+}
+
+function weatherDescription(code) {
+  const descriptions = {
+    0:"Clear sky",1:"Mostly clear",2:"Partly cloudy",
+    3:"Overcast",45:"Fog",48:"Fog",
+    51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",
+    61:"Light rain",63:"Rain",65:"Heavy rain",
+    71:"Light snow",73:"Snow",75:"Heavy snow",
+    80:"Rain showers",81:"Rain showers",82:"Heavy showers",
+    95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"
+  };
+  return descriptions[code] || "Conditions unavailable";
+}
+
+async function getWeather(name, lat, lon, target, timezone) {
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${timezone}`;
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Weather unavailable");
+    const data = await response.json();
+    const c = data.current;
+    const d = data.daily;
+
+    $(target).innerHTML = `
+      <div class="big">${Math.round(c.temperature_2m)}°F</div>
+      <div>${weatherDescription(c.weather_code)}</div>
+      <div class="item">
+        Feels like ${Math.round(c.apparent_temperature)}°F<br>
+        Wind ${Math.round(c.wind_speed_10m)} mph ${compass(c.wind_direction_10m)}<br>
+        Humidity ${c.relative_humidity_2m}%
+      </div>
+      <div class="small">
+        Today: ${Math.round(d.temperature_2m_min[0])}°–${Math.round(d.temperature_2m_max[0])}°F<br>
+        Rain chance: ${d.precipitation_probability_max[0]}%
+      </div>
+    `;
+    stamp(target.replace("-weather",""));
+  } catch(e) {
+    $(target).textContent = "Weather feed unavailable. Try refreshing.";
+  }
+}
+
+async function getSurf() {
+  try {
+    const url = "https://marine-api.open-meteo.com/v1/marine?latitude=37.759&longitude=-122.511&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period&hourly=wave_height,wave_period,swell_wave_height,swell_wave_period&forecast_days=2&timezone=America%2FLos_Angeles";
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Surf unavailable");
+    const data = await response.json();
+    const c = data.current;
+    const ft = n => (n * 3.28084).toFixed(1);
+
+    let forecast = "";
+    for(let i = 0; i < 6; i++) {
+      forecast += `<div class="small">
+        ${new Date(data.hourly.time[i]).toLocaleTimeString([], {hour:"numeric"})}:
+        ${ft(data.hourly.swell_wave_height[i])} ft swell /
+        ${data.hourly.swell_wave_period[i]} sec
+      </div>`;
+    }
+
+    $("surf").innerHTML = `
+      <div class="big">${ft(c.swell_wave_height)} ft</div>
+      <div>Swell height</div>
+      <div class="item">
+        Swell period: ${c.swell_wave_period} seconds<br>
+        Swell direction: ${compass(c.swell_wave_direction)}<br>
+        Combined waves: ${ft(c.wave_height)} ft<br>
+        Wave direction: ${compass(c.wave_direction)}
+      </div>
+      <div class="small">Upcoming forecast</div>
+      ${forecast}
+    `;
+    stamp("surf");
+  } catch(e) {
+    $("surf").textContent = "Surf feed unavailable. Try refreshing.";
+  }
+}
+
+async function getNews(query, target) {
+  try {
+    const feed = "https://news.google.com/rss/search?q=" +
+      encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
+
+    const url = "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent(feed);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("News unavailable");
+    const xml = await response.text();
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    const items = [...doc.querySelectorAll("item")].slice(0,5);
+
+    if (!items.length) throw new Error("No headlines");
+
+    $(target).innerHTML = "";
+    items.forEach(item => {
+      const title = item.querySelector("title")?.textContent || "Headline";
+      const link = item.querySelector("link")?.textContent || "#";
+      const div = document.createElement("div");
+      div.className = "item";
+      const a = document.createElement("a");
+      a.textContent = title;
+      if (link.startsWith("https://")) {
+        a.href = link;
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      div.appendChild(a);
+      $(target).appendChild(div);
+    });
+    stamp(target);
+  } catch(e) {
+    $(target).textContent = "News feed unavailable. Try refreshing.";
+  }
+}
+
+async function refreshAll() {
+  $("updated").textContent =
+    "Refreshing · " + new Date().toLocaleTimeString();
+
+  await Promise.all([
+    getSurf(),
+    getWeather("SF",37.7749,-122.4194,"sf-weather","America/Los_Angeles"),
+    getWeather("Falmouth",41.5532,-70.6086,"falmouth-weather","America/New_York"),
+    getNews("United States national news when:1d","national"),
+    getNews("international world news when:1d","international"),
+    getNews("San Francisco news when:1d","sf-news"),
+    getNews("artificial intelligence AI developments when:1d","ai"),
+    getNews("philosophy ideas philosophy when:7d","philosophy"),
+    getNews("solar battery storage renewable energy when:1d","energy"),
+    getNews("Golden State Warriors when:1d","warriors")
+  ]);
+
+  $("updated").textContent =
+    "Last refresh: " + new Date().toLocaleString();
+}
+
+refreshAll();
+setInterval(refreshAll, 15 * 60 * 1000);
+</script>
+</body>
+</html>
