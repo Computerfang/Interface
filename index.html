@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
 <title>My Interface</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   padding: 22px;
@@ -15,6 +16,7 @@ body {
   color: #e5e7eb;
   font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
+
 header {
   display: flex;
   justify-content: space-between;
@@ -23,7 +25,9 @@ header {
   gap: 12px;
   margin-bottom: 22px;
 }
+
 h1 { font-size: 25px; margin: 0; }
+
 button {
   background: #2563eb;
   color: white;
@@ -31,13 +35,17 @@ button {
   padding: 10px 16px;
   border-radius: 8px;
   font-size: 14px;
+  cursor: pointer;
 }
+
 #updated { color: #9ca3af; font-size: 12px; }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+
 .tile {
   background: #1f2937;
   border: 1px solid #374151;
@@ -46,32 +54,58 @@ button {
   min-width: 0;
   min-height: 180px;
 }
+
 h2 {
   font-size: 16px;
   margin: 0 0 13px;
   color: #93c5fd;
 }
+
 .big { font-size: 27px; font-weight: 600; margin: 8px 0; }
 .small { color: #9ca3af; font-size: 12px; }
+
 .item {
   padding: 9px 0;
   border-top: 1px solid #374151;
   font-size: 13px;
   line-height: 1.4;
 }
+
 a { color: #bfdbfe; text-decoration: none; }
 a:hover { text-decoration: underline; }
+
 .status { color: #9ca3af; font-size: 11px; margin-top: 12px; }
 .loading { color: #9ca3af; font-size: 13px; }
+
+.summary-button {
+  background: #374151;
+  color: #bfdbfe;
+  padding: 5px 9px;
+  margin-top: 7px;
+  font-size: 11px;
+}
+
+.summary {
+  color: #d1d5db;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 8px;
+  padding: 9px;
+  background: #111827;
+  border-radius: 7px;
+}
+
 @media(max-width: 850px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
 @media(max-width: 520px) {
   body { padding: 12px; }
   .grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -84,79 +118,82 @@ a:hover { text-decoration: underline; }
 
 <div class="grid">
 
-  <section class="tile">
-    <h2>Ocean Beach · Surf</h2>
-    <div id="surf" class="loading">Loading surf conditions...</div>
-    <div class="status" id="surf-time"></div>
-    <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802" target="_blank">Surfline report ↗</a>
-    <br><a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290" target="_blank">NOAA tide predictions ↗</a>
-  </section>
+<section class="tile">
+  <h2>Ocean Beach · Surf</h2>
+  <div id="surf" class="loading">Loading surf conditions...</div>
+  <div class="status" id="surf-time"></div>
+  <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802" target="_blank">Surfline report ↗</a>
+  <br>
+  <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290" target="_blank">NOAA tide predictions ↗</a>
+</section>
 
-  <section class="tile">
-    <h2>National News</h2>
-    <div id="national" class="loading">Loading headlines...</div>
-    <div class="status" id="national-time"></div>
-  </section>
-  
-  <section class="tile">
-    <h2>San Francisco Weather</h2>
-    <div id="sf-weather" class="loading">Loading...</div>
-    <div class="status" id="sf-time"></div>
-  </section>
+<section class="tile">
+  <h2>National News</h2>
+  <div id="national" class="loading">Loading headlines...</div>
+  <div class="status" id="national-time"></div>
+</section>
 
-  <section class="tile">
-    <h2>International News</h2>
-    <div id="international" class="loading">Loading headlines...</div>
-    <div class="status" id="international-time"></div>
-  </section>
-  
-  <section class="tile">
-    <h2>Falmouth, Massachusetts</h2>
-    <div id="falmouth-weather" class="loading">Loading...</div>
-    <div class="status" id="falmouth-time"></div>
-  </section>
-  
-  <section class="tile">
-    <h2>San Francisco News</h2>
-    <div id="sf-news" class="loading">Loading headlines...</div>
-    <div class="status" id="sf-news-time"></div>
-  </section>
+<section class="tile">
+  <h2>San Francisco Weather</h2>
+  <div id="sf-weather" class="loading">Loading...</div>
+  <div class="status" id="sf-time"></div>
+</section>
 
-  <section class="tile">
-    <h2>Artificial Intelligence</h2>
-    <div id="ai" class="loading">Loading headlines...</div>
-    <div class="status" id="ai-time"></div>
-  </section>
+<section class="tile">
+  <h2>International News</h2>
+  <div id="international" class="loading">Loading headlines...</div>
+  <div class="status" id="international-time"></div>
+</section>
 
-  <section class="tile">
-    <h2>Philosophy</h2>
-    <div id="philosophy" class="loading">Loading headlines...</div>
-    <div class="status" id="philosophy-time"></div>
-  </section>
+<section class="tile">
+  <h2>Falmouth, Massachusetts</h2>
+  <div id="falmouth-weather" class="loading">Loading...</div>
+  <div class="status" id="falmouth-time"></div>
+</section>
 
-  <section class="tile">
-    <h2>Renewable Energy</h2>
-    <div id="energy" class="loading">Loading headlines...</div>
-    <div class="status" id="energy-time"></div>
-  </section>
+<section class="tile">
+  <h2>San Francisco News</h2>
+  <div id="sf-news" class="loading">Loading headlines...</div>
+  <div class="status" id="sf-news-time"></div>
+</section>
 
-  <section class="tile">
-    <h2>Golden State Warriors</h2>
-    <div id="warriors" class="loading">Loading headlines...</div>
-    <div class="status" id="warriors-time"></div>
-  </section>
+<section class="tile">
+  <h2>Artificial Intelligence</h2>
+  <div id="ai" class="loading">Loading headlines...</div>
+  <div class="status" id="ai-time"></div>
+</section>
 
-  <section class="tile">
-    <h2>Super Bowl LXI · Betting Odds</h2>
-    <div class="big">2027</div>
-    <p class="small">Live sportsbook odds require a separate odds data provider.</p>
-    <a href="https://www.espn.com/nfl/odds" target="_blank">View current NFL odds ↗</a>
-  </section>
+<section class="tile">
+  <h2>Philosophy</h2>
+  <div id="philosophy" class="loading">Loading headlines...</div>
+  <div class="status" id="philosophy-time"></div>
+</section>
+
+<section class="tile">
+  <h2>Renewable Energy</h2>
+  <div id="energy" class="loading">Loading headlines...</div>
+  <div class="status" id="energy-time"></div>
+</section>
+
+<section class="tile">
+  <h2>Golden State Warriors</h2>
+  <div id="warriors" class="loading">Loading headlines...</div>
+  <div class="status" id="warriors-time"></div>
+</section>
+
+<section class="tile">
+  <h2>Super Bowl LXI · Betting Odds</h2>
+  <div class="big">2027</div>
+  <p class="small">Live sportsbook odds require a separate odds data provider.</p>
+  <a href="https://www.espn.com/nfl/odds" target="_blank">View current NFL odds ↗</a>
+</section>
 
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
+
+const SUMMARY_URL = "https://newssummary.jeremitosis.workers.dev/";
 
 function stamp(id) {
   $(id + "-time").textContent =
@@ -188,6 +225,7 @@ async function getWeather(name, lat, lon, target, timezone) {
 
     const response = await fetch(url);
     if (!response.ok) throw new Error("Weather unavailable");
+
     const data = await response.json();
     const c = data.current;
     const d = data.daily;
@@ -205,6 +243,7 @@ async function getWeather(name, lat, lon, target, timezone) {
         Rain chance: ${d.precipitation_probability_max[0]}%
       </div>
     `;
+
     stamp(target.replace("-weather",""));
   } catch(e) {
     $(target).textContent = "Weather feed unavailable. Try refreshing.";
@@ -217,11 +256,13 @@ async function getSurf() {
 
     const response = await fetch(url);
     if (!response.ok) throw new Error("Surf unavailable");
+
     const data = await response.json();
     const c = data.current;
     const ft = n => (n * 3.28084).toFixed(1);
 
     let forecast = "";
+
     for(let i = 0; i < 6; i++) {
       forecast += `<div class="small">
         ${new Date(data.hourly.time[i]).toLocaleTimeString([], {hour:"numeric"})}:
@@ -242,19 +283,52 @@ async function getSurf() {
       <div class="small">Upcoming forecast</div>
       ${forecast}
     `;
+
     stamp("surf");
   } catch(e) {
     $("surf").textContent = "Surf feed unavailable. Try refreshing.";
   }
 }
 
+async function summarizeStory(article, button, output) {
+  button.disabled = true;
+  button.textContent = "Summarizing...";
+  output.textContent = "Asking AI for a plain-English summary...";
+
+  try {
+    const response = await fetch(SUMMARY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ article })
+    });
+
+    if (!response.ok) {
+      throw new Error("Summary service error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!data.summary) {
+      throw new Error(data.error || "No summary returned");
+    }
+
+    output.textContent = data.summary;
+    button.textContent = "Summarize again";
+    button.disabled = false;
+
+  } catch(e) {
+    output.textContent = "Summary unavailable: " + e.message;
+    button.textContent = "Try again";
+    button.disabled = false;
+  }
+}
 
 async function getNews(query, target) {
   try {
     const feed = query.startsWith("RSS:")
-  ? query.slice(4)
-  : "https://news.google.com/rss/search?q=" +
-    encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
+      ? query.slice(4)
+      : "https://news.google.com/rss/search?q=" +
+        encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
 
     const url = "https://api.rss2json.com/v1/api.json?rss_url=" +
       encodeURIComponent(feed);
@@ -263,28 +337,58 @@ async function getNews(query, target) {
     if (!response.ok) throw new Error("HTTP " + response.status);
 
     const data = await response.json();
-    if (data.status !== "ok" || !data.items?.length)
+
+    if (data.status !== "ok" || !data.items?.length) {
       throw new Error("No headlines returned");
+    }
 
     $(target).innerHTML = "";
+
     data.items.slice(0,5).forEach(item => {
       const div = document.createElement("div");
       div.className = "item";
+
       const a = document.createElement("a");
       a.textContent = item.title;
       a.href = item.link;
       a.target = "_blank";
       a.rel = "noopener";
+
+      const button = document.createElement("button");
+      button.className = "summary-button";
+      button.textContent = "Summarize";
+
+      const output = document.createElement("div");
+      output.className = "summary";
+      output.style.display = "none";
+
+      const description = document.createElement("div");
+      description.innerHTML = item.description || "";
+      const cleanDescription = description.textContent || "";
+
+      const articleText =
+        "Headline: " + item.title +
+        "\n\nArticle description: " + cleanDescription;
+
+      button.addEventListener("click", () => {
+        output.style.display = "block";
+        summarizeStory(articleText, button, output);
+      });
+
       div.appendChild(a);
+      div.appendChild(document.createElement("br"));
+      div.appendChild(button);
+      div.appendChild(output);
+
       $(target).appendChild(div);
     });
+
     stamp(target);
+
   } catch(e) {
     $(target).textContent = "News unavailable: " + e.message;
   }
 }
-
-
 
 async function refreshAll() {
   $("updated").textContent = "Refreshing...";
@@ -298,11 +402,11 @@ async function refreshAll() {
   const feeds = [
     ["United States national news when:1d","national"],
     ["international world news when:1d","international"],
-    ["San Francisco news when:1d","sf-news"]
+    ["San Francisco news when:1d","sf-news"],
     ["philosophy ideas philosophy when:7d","philosophy"],
     ["solar battery storage renewable energy when:1d","energy"],
-   ["RSS:https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","ai"],
-["RSS:https://www.sfgate.com/warriors/feed/","warriors"]
+    ["RSS:https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","ai"],
+    ["RSS:https://www.sfgate.com/warriors/feed/","warriors"]
   ];
 
   for (const [query,target] of feeds) {
@@ -310,12 +414,13 @@ async function refreshAll() {
     await new Promise(resolve => setTimeout(resolve,3000));
   }
 
-  $("updated").textContent = "Last refresh: " + new Date().toLocaleString();
+  $("updated").textContent =
+    "Last refresh: " + new Date().toLocaleString();
 }
-
 
 refreshAll();
 setInterval(refreshAll, 15 * 60 * 1000);
 </script>
+
 </body>
 </html>
