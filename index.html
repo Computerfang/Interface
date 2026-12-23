@@ -227,7 +227,13 @@ a:hover { text-decoration: underline; }
 <script>
 const $ = id => document.getElementById(id);
 
-const SUMMARY_URL = "https://newssummary.jeremitosis.workers.dev/";
+const SUMMARY_URL =
+  "https://newssummary.jeremitosis.workers.dev/";
+
+const NEWS_URL =
+  "https://newssummary.jeremitosis.workers.dev/news";
+
+let refreshing = false;
 
 function stamp(id) {
   const element = $(id + "-time");
@@ -277,7 +283,10 @@ async function getWeather(name, lat, lon, target, timezone) {
       `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${timezone}`;
 
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Weather unavailable");
+
+    if (!response.ok) {
+      throw new Error("Weather unavailable");
+    }
 
     const data = await response.json();
     const c = data.current;
@@ -311,7 +320,10 @@ async function getSurf() {
       "https://marine-api.open-meteo.com/v1/marine?latitude=37.759&longitude=-122.511&current=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period&hourly=wave_height,wave_period,swell_wave_height,swell_wave_period&forecast_days=2&timezone=America%2FLos_Angeles";
 
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Surf unavailable");
+
+    if (!response.ok) {
+      throw new Error("Surf unavailable");
+    }
 
     const data = await response.json();
     const c = data.current;
@@ -351,7 +363,8 @@ async function getSurf() {
 async function summarizeStory(article, button, output) {
   button.disabled = true;
   button.textContent = "Summarizing...";
-  output.textContent = "Asking AI for a plain-English summary...";
+  output.textContent =
+    "Asking AI for a plain-English summary...";
 
   try {
     const response = await fetch(SUMMARY_URL, {
@@ -376,45 +389,78 @@ async function summarizeStory(article, button, output) {
     button.disabled = false;
 
   } catch(e) {
-    output.textContent = "Summary unavailable: " + e.message;
+    output.textContent =
+      "Summary unavailable: " + e.message;
     button.textContent = "Try again";
     button.disabled = false;
   }
 }
 
-async function getNews(query, target) {
+function cleanHTML(html) {
+  const element = document.createElement("div");
+  element.innerHTML = html || "";
+  return element.textContent || element.innerText || "";
+}
+
+function parseRSS(xmlText) {
+  const parser = new DOMParser();
+  const xml = parser.parseFromString(xmlText, "text/xml");
+
+  if (xml.querySelector("parsererror")) {
+    throw new Error("The news feed returned invalid XML");
+  }
+
+  const entries = Array.from(xml.querySelectorAll("item, entry"));
+
+  return entries.map(entry => {
+    const title = entry.querySelector("title")?.textContent?.trim() || "Untitled story";
+
+    const linkElement = entry.querySelector("link");
+    const link =
+      linkElement?.getAttribute("href") ||
+      linkElement?.textContent?.trim() ||
+      "";
+
+    const description =
+      entry.querySelector("description")?.textContent ||
+      entry.querySelector("summary")?.textContent ||
+      entry.querySelector("content")?.textContent ||
+      "";
+
+    const pubDate =
+      entry.querySelector("pubDate")?.textContent ||
+      entry.querySelector("published")?.textContent ||
+      entry.querySelector("updated")?.textContent ||
+      "";
+
+    return {
+      title,
+      link,
+      description,
+      pubDate
+    };
+  }).filter(item => item.title && item.link);
+}
+
+async function getNews(feedId, target) {
   try {
-    let feed;
-
-    if (query.startsWith("RSS:")) {
-      feed = query.slice(4);
-    } else {
-      feed =
-        "https://news.google.com/rss/search?q=" +
-        encodeURIComponent(query) +
-        "&hl=en-US&gl=US&ceid=US:en&sort=date";
-    }
-
-    // The changing value helps prevent old cached RSS results.
-    const url =
-      "https://api.rss2json.com/v1/api.json?rss_url=" +
-      encodeURIComponent(feed) +
-      "&_=" + Date.now();
-
-    const response = await fetch(url);
+    const response = await fetch(
+      NEWS_URL + "?feed=" + encodeURIComponent(feedId)
+    );
 
     if (!response.ok) {
-      throw new Error("HTTP " + response.status);
+      const message = await response.text();
+      throw new Error("HTTP " + response.status + ": " + message);
     }
 
-    const data = await response.json();
+    const xmlText = await response.text();
+    const items = parseRSS(xmlText);
 
-    if (data.status !== "ok" || !data.items?.length) {
+    if (!items.length) {
       throw new Error("No headlines returned");
     }
 
-    // Sort headlines by publication date, newest first.
-    const items = [...data.items].sort((a, b) => {
+    items.sort((a, b) => {
       const dateA = new Date(a.pubDate).getTime() || 0;
       const dateB = new Date(b.pubDate).getTime() || 0;
       return dateB - dateA;
@@ -456,13 +502,9 @@ async function getNews(query, target) {
       output.className = "summary";
       output.style.display = "none";
 
-      const description = document.createElement("div");
-      description.innerHTML = item.description || "";
-      const cleanDescription = description.textContent || "";
-
       const articleText =
         "Headline: " + item.title +
-        "\n\nArticle description: " + cleanDescription;
+        "\n\nArticle description: " + cleanHTML(item.description);
 
       button.addEventListener("click", () => {
         output.style.display = "block";
@@ -481,48 +523,57 @@ async function getNews(query, target) {
     stamp(target);
 
   } catch(e) {
-    $(target).textContent = "News unavailable: " + e.message;
+    $(target).textContent =
+      "News unavailable: " + e.message;
   }
 }
 
 async function refreshAll() {
+  if (refreshing) return;
+
+  refreshing = true;
   $("updated").textContent = "Refreshing...";
 
-  await Promise.all([
-    getSurf(),
-    getWeather(
-      "SF",
-      37.7749,
-      -122.4194,
-      "sf-weather",
-      "America/Los_Angeles"
-    ),
-    getWeather(
-      "Falmouth",
-      41.5532,
-      -70.6086,
-      "falmouth-weather",
-      "America/New_York"
-    )
-  ]);
+  try {
+    await Promise.all([
+      getSurf(),
+      getWeather(
+        "SF",
+        37.7749,
+        -122.4194,
+        "sf-weather",
+        "America/Los_Angeles"
+      ),
+      getWeather(
+        "Falmouth",
+        41.5532,
+        -70.6086,
+        "falmouth-weather",
+        "America/New_York"
+      )
+    ]);
 
-  const feeds = [
-    ["United States national news when:1d","national"],
-    ["international world news when:1d","international"],
-    ["San Francisco news when:1d","sf-news"],
-    ["philosophy ideas philosophy when:7d","philosophy"],
-    ["solar battery storage renewable energy when:1d","energy"],
-    ["RSS:https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","ai"],
-    ["RSS:https://www.sfgate.com/warriors/feed/","warriors"]
-  ];
+    const feeds = [
+      ["national","national"],
+      ["international","international"],
+      ["sf-news","sf-news"],
+      ["philosophy","philosophy"],
+      ["energy","energy"],
+      ["ai","ai"],
+      ["warriors","warriors"]
+    ];
 
-  for (const [query,target] of feeds) {
-    await getNews(query,target);
-    await new Promise(resolve => setTimeout(resolve,3000));
+    for (const [feedId,target] of feeds) {
+      await getNews(feedId,target);
+      await new Promise(resolve => setTimeout(resolve,1000));
+    }
+
+    $("updated").textContent =
+      "Last refresh: " + new Date().toLocaleString();
+
+  } finally {
+    refreshing = false;
   }
-
-  $("updated").textContent =
-    "Last refresh: " + new Date().toLocaleString();
 }
 
 refreshAll();
