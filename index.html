@@ -283,26 +283,34 @@ async function getNews(query, target) {
 }
 
 
+
 async function refreshAll() {
-  $("updated").textContent =
-    "Refreshing · " + new Date().toLocaleTimeString();
+  $("updated").textContent = "Refreshing...";
 
   await Promise.all([
     getSurf(),
     getWeather("SF",37.7749,-122.4194,"sf-weather","America/Los_Angeles"),
-    getWeather("Falmouth",41.5532,-70.6086,"falmouth-weather","America/New_York"),
-    getNews("United States national news when:1d","national"),
-    getNews("international world news when:1d","international"),
-    getNews("San Francisco news when:1d","sf-news"),
-    getNews("artificial intelligence AI developments when:1d","ai"),
-    getNews("philosophy ideas philosophy when:7d","philosophy"),
-    getNews("solar battery storage renewable energy when:1d","energy"),
-    getNews("Golden State Warriors when:1d","warriors")
+    getWeather("Falmouth",41.5532,-70.6086,"falmouth-weather","America/New_York")
   ]);
 
-  $("updated").textContent =
-    "Last refresh: " + new Date().toLocaleString();
+  const feeds = [
+    ["United States national news when:1d","national"],
+    ["international world news when:1d","international"],
+    ["San Francisco news when:1d","sf-news"],
+    ["artificial intelligence AI developments when:1d","ai"],
+    ["philosophy ideas philosophy when:7d","philosophy"],
+    ["solar battery storage renewable energy when:1d","energy"],
+    ["Golden State Warriors when:1d","warriors"]
+  ];
+
+  for (const [query,target] of feeds) {
+    await getNews(query,target);
+    await new Promise(resolve => setTimeout(resolve,3000));
+  }
+
+  $("updated").textContent = "Last refresh: " + new Date().toLocaleString();
 }
+
 
 refreshAll();
 setInterval(refreshAll, 15 * 60 * 1000);
