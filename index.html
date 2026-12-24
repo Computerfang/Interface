@@ -344,13 +344,29 @@ details[open] > summary::after {
 
   <section class="tile news-tile">
     <h2>National — USA</h2>
-    <div id="national" class="loading">Loading headlines...</div>
+
+    <h3>NPR</h3>
+    <div id="national" class="loading">Loading NPR headlines...</div>
+
+    <div class="subsection">
+      <h3>PBS NewsHour</h3>
+      <div id="pbs" class="loading">Loading PBS headlines...</div>
+    </div>
+
     <div class="status" id="national-time"></div>
   </section>
 
   <section class="tile news-tile">
     <h2>San Francisco / San Mateo</h2>
-    <div id="sf-news" class="loading">Loading headlines...</div>
+
+    <h3>SFGATE</h3>
+    <div id="sf-news" class="loading">Loading local headlines...</div>
+
+    <div class="subsection">
+      <h3>Local News Matters</h3>
+      <div id="local-matters" class="loading">Loading local headlines...</div>
+    </div>
+
     <div class="status" id="sf-news-time"></div>
   </section>
 </div>
@@ -412,6 +428,19 @@ details[open] > summary::after {
   <div class="details-content">
     <div id="ai" class="loading">Loading technology news...</div>
     <div class="status" id="ai-time"></div>
+  </div>
+</details>
+
+<!-- GRASSROOTS NEWS -->
+<details>
+  <summary>Grassroots & Independent Reporting</summary>
+  <div class="details-content">
+    <p class="placeholder">
+      Community reporting and independent perspectives. These sources may
+      include advocacy and opinion as well as reporting.
+    </p>
+    <div id="indybay" class="loading">Loading Indybay stories...</div>
+    <div class="status" id="indybay-time"></div>
   </div>
 </details>
 
@@ -831,8 +860,11 @@ async function refreshAll() {
 
     const feeds = [
       ["national","national"],
+      ["pbs","pbs"],
       ["international","international"],
       ["sf-news","sf-news"],
+      ["local-matters","local-matters"],
+      ["indybay","indybay"],
       ["energy","energy"],
       ["philosophy","philosophy"],
       ["ai","ai"],
@@ -859,4 +891,3 @@ setInterval(refreshAll, 15 * 60 * 1000);
 
 </body>
 </html>
-
