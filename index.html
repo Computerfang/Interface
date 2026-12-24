@@ -27,7 +27,23 @@ header {
   margin-bottom: 22px;
 }
 
-h1 { font-size: 25px; margin: 0; }
+h1 {
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 13px;
+  color: #93c5fd;
+}
+
+h3 {
+  font-size: 14px;
+  color: #bfdbfe;
+  margin: 12px 0 7px;
+}
 
 button {
   background: #2563eb;
@@ -44,11 +60,26 @@ button:disabled {
   cursor: wait;
 }
 
-#updated { color: #9ca3af; font-size: 12px; }
+#updated {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 6px;
+}
 
-.grid {
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  margin: 25px 0 12px;
+  font-size: 19px;
+  color: #e5e7eb;
+}
+
+.weather-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -56,33 +87,98 @@ button:disabled {
   background: #1f2937;
   border: 1px solid #374151;
   border-radius: 12px;
-  padding: 16px;
+  padding: 17px;
   min-width: 0;
+}
+
+.weather-current {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 8px 0 15px;
+}
+
+.weather-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.weather-temp {
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.weather-description {
+  color: #d1d5db;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.weather-details {
+  color: #9ca3af;
+  font-size: 12px;
+  line-height: 1.7;
+  border-top: 1px solid #374151;
+  padding-top: 10px;
+}
+
+.forecast-title {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 14px 0 8px;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.forecast-day {
+  background: #111827;
+  border-radius: 8px;
+  padding: 9px 3px;
+  text-align: center;
+  min-width: 0;
+}
+
+.forecast-name {
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+.forecast-icon {
+  font-size: 22px;
+  margin: 7px 0;
+}
+
+.forecast-temp {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.forecast-rain {
+  color: #93c5fd;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.news-tile {
   min-height: 180px;
 }
 
-h2 {
-  font-size: 16px;
-  margin: 0 0 13px;
-  color: #93c5fd;
-}
-
-.big {
-  font-size: 27px;
-  font-weight: 600;
-  margin: 8px 0;
-}
-
-.small {
-  color: #9ca3af;
-  font-size: 12px;
-}
-
 .item {
-  padding: 9px 0;
+  padding: 11px 0;
   border-top: 1px solid #374151;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 a {
@@ -90,7 +186,34 @@ a {
   text-decoration: none;
 }
 
-a:hover { text-decoration: underline; }
+a:hover {
+  text-decoration: underline;
+}
+
+.story-date {
+  color: #9ca3af;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.summary-button {
+  background: #374151;
+  color: #bfdbfe;
+  padding: 6px 10px;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.summary {
+  color: #d1d5db;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin-top: 9px;
+  padding: 11px;
+  background: #111827;
+  border-radius: 7px;
+}
 
 .status {
   color: #9ca3af;
@@ -103,124 +226,232 @@ a:hover { text-decoration: underline; }
   font-size: 13px;
 }
 
-.summary-button {
-  background: #374151;
-  color: #bfdbfe;
-  padding: 5px 9px;
-  margin-top: 7px;
-  font-size: 11px;
+details {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  margin: 12px 0;
+  overflow: hidden;
 }
 
-.summary {
-  color: #d1d5db;
+details > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #bfdbfe;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::after {
+  content: "+";
+  color: #93c5fd;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+details[open] > summary::after {
+  content: "−";
+}
+
+.details-content {
+  padding: 0 17px 17px;
+}
+
+.subsection {
+  border-top: 1px solid #374151;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.subsection:first-child {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.placeholder {
+  color: #9ca3af;
   font-size: 12px;
   line-height: 1.5;
-  margin-top: 8px;
-  padding: 9px;
-  background: #111827;
-  border-radius: 7px;
+  padding: 8px 0;
 }
 
-.story-date {
-  color: #9ca3af;
-  font-size: 10px;
-  margin-top: 4px;
+.surf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
 }
 
-@media(max-width: 850px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media(max-width: 760px) {
+  body { padding: 13px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .weather-grid { grid-template-columns: 1fr; }
 }
 
-@media(max-width: 520px) {
-  body { padding: 12px; }
-  .grid { grid-template-columns: 1fr; }
+@media(min-width: 761px) and (max-width: 1050px) {
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
 
 <body>
+<div class="page">
 
 <header>
   <div>
-    <h1>My Interface</h1>
-    <div id="updated" style="margin-top:6px">Personal dashboard</div>
+    <h1>My Dashboard</h1>
+    <div id="updated">Personal news and information</div>
   </div>
-  <button onclick="refreshAll()">Refresh All</button>
+  <button id="refresh-button" onclick="refreshAll()">Refresh All</button>
 </header>
 
-<div class="grid">
+<!-- WEATHER -->
+<h2 class="section-heading">Weather</h2>
 
-<section class="tile">
-  <h2>Ocean Beach · Surf</h2>
-  <div id="surf" class="loading">Loading surf conditions...</div>
-  <div class="status" id="surf-time"></div>
-  <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802" target="_blank" rel="noopener">Surfline report ↗</a>
-  <br>
-  <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290" target="_blank" rel="noopener">NOAA tide predictions ↗</a>
-</section>
+<div class="weather-grid">
+  <section class="tile">
+    <h2>San Francisco</h2>
+    <div id="sf-weather" class="loading">Loading weather...</div>
+    <div class="status" id="sf-time"></div>
+  </section>
 
-<section class="tile">
-  <h2>National News</h2>
-  <div id="national" class="loading">Loading headlines...</div>
-  <div class="status" id="national-time"></div>
-</section>
+  <section class="tile">
+    <h2>Falmouth, Massachusetts</h2>
+    <div id="falmouth-weather" class="loading">Loading weather...</div>
+    <div class="status" id="falmouth-time"></div>
+  </section>
+</div>
 
-<section class="tile">
-  <h2>San Francisco Weather</h2>
-  <div id="sf-weather" class="loading">Loading...</div>
-  <div class="status" id="sf-time"></div>
-</section>
+<!-- MAIN HEADLINES -->
+<h2 class="section-heading">Headlines</h2>
 
-<section class="tile">
-  <h2>International News</h2>
-  <div id="international" class="loading">Loading headlines...</div>
-  <div class="status" id="international-time"></div>
-</section>
+<div class="news-grid">
+  <section class="tile news-tile">
+    <h2>International</h2>
+    <div id="international" class="loading">Loading headlines...</div>
+    <div class="status" id="international-time"></div>
+  </section>
 
-<section class="tile">
-  <h2>Falmouth, Massachusetts</h2>
-  <div id="falmouth-weather" class="loading">Loading...</div>
-  <div class="status" id="falmouth-time"></div>
-</section>
+  <section class="tile news-tile">
+    <h2>National — USA</h2>
+    <div id="national" class="loading">Loading headlines...</div>
+    <div class="status" id="national-time"></div>
+  </section>
 
-<section class="tile">
-  <h2>San Francisco News</h2>
-  <div id="sf-news" class="loading">Loading headlines...</div>
-  <div class="status" id="sf-news-time"></div>
-</section>
+  <section class="tile news-tile">
+    <h2>San Francisco / San Mateo</h2>
+    <div id="sf-news" class="loading">Loading headlines...</div>
+    <div class="status" id="sf-news-time"></div>
+  </section>
+</div>
 
-<section class="tile">
-  <h2>Artificial Intelligence</h2>
-  <div id="ai" class="loading">Loading headlines...</div>
-  <div class="status" id="ai-time"></div>
-</section>
+<!-- RENEWABLE ENERGY -->
+<h2 class="section-heading">Industry</h2>
 
-<section class="tile">
-  <h2>Philosophy</h2>
-  <div id="philosophy" class="loading">Loading headlines...</div>
-  <div class="status" id="philosophy-time"></div>
-</section>
+<details>
+  <summary>Renewable Energy</summary>
+  <div class="details-content">
+    <p class="small">
+      Solar · Battery storage · Electricity markets · Project finance · Policy
+    </p>
+    <div id="energy" class="loading">Loading industry news...</div>
+    <div class="status" id="energy-time"></div>
+  </div>
+</details>
 
-<section class="tile">
-  <h2>Renewable Energy</h2>
-  <div id="energy" class="loading">Loading headlines...</div>
-  <div class="status" id="energy-time"></div>
-</section>
+<!-- GENERAL INTERESTS -->
+<h2 class="section-heading">General Interests</h2>
 
-<section class="tile">
-  <h2>Golden State Warriors</h2>
-  <div id="warriors" class="loading">Loading headlines...</div>
-  <div class="status" id="warriors-time"></div>
-</section>
+<details>
+  <summary>Philosophy</summary>
+  <div class="details-content">
+    <div id="philosophy" class="loading">Loading philosophy stories...</div>
+    <div class="status" id="philosophy-time"></div>
+  </div>
+</details>
 
-<section class="tile">
-  <h2>Super Bowl LXI · Betting Odds</h2>
-  <div class="big">2027</div>
-  <p class="small">Live sportsbook odds require a separate odds data provider.</p>
-  <a href="https://www.espn.com/nfl/odds" target="_blank" rel="noopener">View current NFL odds ↗</a>
-</section>
+<details>
+  <summary>Science</summary>
+  <div class="details-content">
+    <div class="placeholder">
+      Science news sources will be added when we work on the source list.
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Business & Economics</summary>
+  <div class="details-content">
+    <div class="placeholder">
+      Business and economics news sources will be added later.
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Politics & Policy</summary>
+  <div class="details-content">
+    <div class="placeholder">
+      Political and policy news sources will be added later.
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Technology & Artificial Intelligence</summary>
+  <div class="details-content">
+    <div id="ai" class="loading">Loading technology news...</div>
+    <div class="status" id="ai-time"></div>
+  </div>
+</details>
+
+<!-- SPORTS -->
+<h2 class="section-heading">Sports</h2>
+
+<details>
+  <summary>NBA & Golden State Warriors</summary>
+  <div class="details-content">
+    <h3>Golden State Warriors</h3>
+    <div id="warriors" class="loading">Loading Warriors news...</div>
+    <div class="status" id="warriors-time"></div>
+
+    <div class="subsection">
+      <h3>NBA Around the League</h3>
+      <div class="placeholder">
+        General NBA coverage will be connected when we work on sports sources.
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- SURF -->
+<h2 class="section-heading">Outdoors</h2>
+
+<details>
+  <summary>Ocean Beach Surf Report</summary>
+  <div class="details-content">
+    <div id="surf" class="loading">Loading surf conditions...</div>
+    <div class="status" id="surf-time"></div>
+
+    <div class="surf-links">
+      <a href="https://www.surfline.com/surf-report/ocean-beach/5842041f4e65fad6a7708802"
+         target="_blank" rel="noopener">Surfline report ↗</a>
+
+      <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414290"
+         target="_blank" rel="noopener">NOAA tide predictions ↗</a>
+    </div>
+  </div>
+</details>
 
 </div>
 
@@ -277,10 +508,22 @@ function weatherDescription(code) {
   return descriptions[code] || "Conditions unavailable";
 }
 
-async function getWeather(name, lat, lon, target, timezone) {
+function weatherIcon(code) {
+  if (code === 0) return "☀️";
+  if (code === 1) return "🌤️";
+  if (code === 2) return "⛅";
+  if (code === 3) return "☁️";
+  if (code === 45 || code === 48) return "🌫️";
+  if ([51,53,55,61,63,65,80,81,82].includes(code)) return "🌧️";
+  if ([71,73,75].includes(code)) return "❄️";
+  if ([95,96,99].includes(code)) return "⛈️";
+  return "🌡️";
+}
+
+async function getWeather(lat, lon, target, timezone) {
   try {
     const url =
-      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${timezone}`;
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${timezone}&forecast_days=5`;
 
     const response = await fetch(url);
 
@@ -292,18 +535,47 @@ async function getWeather(name, lat, lon, target, timezone) {
     const c = data.current;
     const d = data.daily;
 
+    const forecast = d.time.map((date, i) => {
+      const day = new Date(date + "T12:00:00");
+
+      const dayName = i === 0
+        ? "Today"
+        : day.toLocaleDateString([], { weekday: "short" });
+
+      return `
+        <div class="forecast-day">
+          <div class="forecast-name">${dayName}</div>
+          <div class="forecast-icon">${weatherIcon(d.weather_code[i])}</div>
+          <div class="forecast-temp">
+            <strong>${Math.round(d.temperature_2m_max[i])}°</strong>
+            <span class="small">${Math.round(d.temperature_2m_min[i])}°</span>
+          </div>
+          <div class="forecast-rain">
+            ${d.precipitation_probability_max[i] ?? 0}% rain
+          </div>
+        </div>
+      `;
+    }).join("");
+
     $(target).innerHTML = `
-      <div class="big">${Math.round(c.temperature_2m)}°F</div>
-      <div>${weatherDescription(c.weather_code)}</div>
-      <div class="item">
+      <div class="weather-current">
+        <div class="weather-icon">${weatherIcon(c.weather_code)}</div>
+        <div>
+          <div class="weather-temp">${Math.round(c.temperature_2m)}°</div>
+          <div class="weather-description">
+            ${weatherDescription(c.weather_code)}
+          </div>
+        </div>
+      </div>
+
+      <div class="weather-details">
         Feels like ${Math.round(c.apparent_temperature)}°F<br>
         Wind ${Math.round(c.wind_speed_10m)} mph ${compass(c.wind_direction_10m)}<br>
         Humidity ${c.relative_humidity_2m}%
       </div>
-      <div class="small">
-        Today: ${Math.round(d.temperature_2m_min[0])}°–${Math.round(d.temperature_2m_max[0])}°F<br>
-        Rain chance: ${d.precipitation_probability_max[0]}%
-      </div>
+
+      <div class="forecast-title">5-DAY FORECAST</div>
+      <div class="forecast">${forecast}</div>
     `;
 
     stamp(target.replace("-weather",""));
@@ -331,7 +603,7 @@ async function getSurf() {
 
     let forecast = "";
 
-    for(let i = 0; i < 6; i++) {
+    for (let i = 0; i < 6; i++) {
       forecast += `<div class="small">
         ${new Date(data.hourly.time[i]).toLocaleTimeString([], {hour:"numeric"})}:
         ${ft(data.hourly.swell_wave_height[i])} ft swell /
@@ -340,15 +612,22 @@ async function getSurf() {
     }
 
     $("surf").innerHTML = `
-      <div class="big">${ft(c.swell_wave_height)} ft</div>
-      <div>Swell height</div>
-      <div class="item">
+      <div class="weather-current">
+        <div class="weather-icon">🌊</div>
+        <div>
+          <div class="weather-temp">${ft(c.swell_wave_height)} ft</div>
+          <div class="weather-description">Swell height</div>
+        </div>
+      </div>
+
+      <div class="weather-details">
         Swell period: ${c.swell_wave_period} seconds<br>
         Swell direction: ${compass(c.swell_wave_direction)}<br>
         Combined waves: ${ft(c.wave_height)} ft<br>
         Wave direction: ${compass(c.wave_direction)}
       </div>
-      <div class="small">Upcoming forecast</div>
+
+      <div class="forecast-title">UPCOMING FORECAST</div>
       ${forecast}
     `;
 
@@ -362,9 +641,9 @@ async function getSurf() {
 
 async function summarizeStory(article, button, output) {
   button.disabled = true;
-  button.textContent = "Summarizing...";
+  button.textContent = "Preparing briefing...";
   output.textContent =
-    "Asking AI for a plain-English summary...";
+    "Preparing background, latest development, and implications...";
 
   try {
     const response = await fetch(SUMMARY_URL, {
@@ -385,7 +664,7 @@ async function summarizeStory(article, button, output) {
     }
 
     output.textContent = data.summary;
-    button.textContent = "Summarize again";
+    button.textContent = "Refresh briefing";
     button.disabled = false;
 
   } catch(e) {
@@ -413,9 +692,12 @@ function parseRSS(xmlText) {
   const entries = Array.from(xml.querySelectorAll("item, entry"));
 
   return entries.map(entry => {
-    const title = entry.querySelector("title")?.textContent?.trim() || "Untitled story";
+    const title =
+      entry.querySelector("title")?.textContent?.trim() ||
+      "Untitled story";
 
     const linkElement = entry.querySelector("link");
+
     const link =
       linkElement?.getAttribute("href") ||
       linkElement?.textContent?.trim() ||
@@ -433,12 +715,7 @@ function parseRSS(xmlText) {
       entry.querySelector("updated")?.textContent ||
       "";
 
-    return {
-      title,
-      link,
-      description,
-      pubDate
-    };
+    return { title, link, description, pubDate };
   }).filter(item => item.title && item.link);
 }
 
@@ -496,7 +773,7 @@ async function getNews(feedId, target) {
 
       const button = document.createElement("button");
       button.className = "summary-button";
-      button.textContent = "Summarize";
+      button.textContent = "AI briefing";
 
       const output = document.createElement("div");
       output.className = "summary";
@@ -533,19 +810,18 @@ async function refreshAll() {
 
   refreshing = true;
   $("updated").textContent = "Refreshing...";
+  $("refresh-button").disabled = true;
 
   try {
     await Promise.all([
       getSurf(),
       getWeather(
-        "SF",
         37.7749,
         -122.4194,
         "sf-weather",
         "America/Los_Angeles"
       ),
       getWeather(
-        "Falmouth",
         41.5532,
         -70.6086,
         "falmouth-weather",
@@ -557,15 +833,15 @@ async function refreshAll() {
       ["national","national"],
       ["international","international"],
       ["sf-news","sf-news"],
-      ["philosophy","philosophy"],
       ["energy","energy"],
+      ["philosophy","philosophy"],
       ["ai","ai"],
       ["warriors","warriors"]
     ];
 
-    for (const [feedId,target] of feeds) {
-      await getNews(feedId,target);
-      await new Promise(resolve => setTimeout(resolve,1000));
+    for (const [feedId, target] of feeds) {
+      await getNews(feedId, target);
+      await new Promise(resolve => setTimeout(resolve, 1000));
     }
 
     $("updated").textContent =
@@ -573,6 +849,7 @@ async function refreshAll() {
 
   } finally {
     refreshing = false;
+    $("refresh-button").disabled = false;
   }
 }
 
